@@ -11,6 +11,7 @@ export interface Horizon {
 export interface Resource {
   id: string;
   capabilities: string[];
+  calendar: TimeWindow[];
 }
 
 export interface Operation {
