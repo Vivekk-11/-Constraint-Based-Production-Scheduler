@@ -4,6 +4,7 @@ import { ZodError } from "zod";
 import { parseClientA } from "./adapters/parser.js";
 import { computeKPIs } from "./kpi/calculator.js";
 import { formatErrorResponse, formatResponse } from "./routes/formatter.js";
+import { generateTextGantt } from "./routes/visualize.js";
 import { solve } from "./scheduler/solver.js";
 
 const app = Fastify({ logger: true });
@@ -34,7 +35,10 @@ app.post("/schedule", async (request, reply) => {
     );
 
     // 5. Format and return
-    return formatResponse(result.assignments, kpis, input.horizon);
+    const formatted = formatResponse(result.assignments, kpis, input.horizon);
+    console.log("\n" + generateTextGantt(formatted) + "\n");
+
+    return formatted;
   } catch (err) {
     if (err instanceof ZodError) {
       return reply.status(400).send({
