@@ -38,7 +38,14 @@ Tradeoff: a solver like OR-Tools/CP-SAT would find globally optimal solutions, b
 
 - The greedy heuristic may not find the globally optimal schedule, but satisfies all hard constraints
 - Deterministic output: same input always produces the same schedule (resources sorted by ID for tie-breaking)
-- Three objective modes implemented: min_tardiness (EDD), min_makespan (LPT), max_utilization (least slack first)
+- Three heuristic priority strategies for different optimization goals (not true optimal solvers).
+
+### Limitations of the greedy approach
+
+- No backtracking: once an operation is placed, it's never reconsidered
+- Sensitive to product ordering: different priority orders can produce very different schedules
+- Finds a local optimum, not necessarily the global optimum
+- A CP-SAT solver would handle these but adds dependency complexity and debugging difficulty
 
 ## Design Note
 
