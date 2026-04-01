@@ -60,13 +60,18 @@ const clientASchema = z.object({
 });
 
 function isoToMinutes(iso: string, horizonStart: Date): number {
-  const d = new Date(iso);
+  const raw = iso + "Z";
+  console.log("Parsing:", raw);
+  const d = new Date(raw);
+  if (Number.isNaN(d.getTime())) {
+    throw new Error(`Invalid ISO string: "${iso}"`);
+  }
   return Math.round((d.getTime() - horizonStart.getTime()) / 60_000);
 }
 
 export function parseClientA(body: unknown): ScheduleInput {
   const raw = clientASchema.parse(body);
-  const hStart = new Date(raw.horizon.start);
+  const hStart = new Date(`${raw.horizon.start}Z`);
 
   const horizon: Horizon = {
     absoluteStart: raw.horizon.start,
